@@ -1,0 +1,51 @@
+{
+	"title": "Installation de recherche Chronos",
+	"time_format": "fr-FR",
+
+	"profile": {
+		"title": "Profil"
+	},
+
+	"preferences": {
+		"title": "Préférences",
+
+		"settings": {
+			"username": {
+				"title": "Nom d'utilisateur"
+			},
+
+			"bio": {
+				"title": "Bio"
+			},
+
+			"language": {
+				"title": "Langue"
+			},
+
+			"translate_team_names_to_russian": {
+				"title": "Traduire les noms des équipes en russe"
+			},
+
+			"is_logging_enabled": {
+				"title": "Débogage"
+			},
+
+			"should_print_logs": {
+				"title": "Imprimer les journaux"
+			},
+
+			"theme": {
+				"title": "Thème"
+			},
+
+			"accent": {
+				"title": "Couleur d'accent",
+
+				"chronos": "Chronos",
+				"pipalet": "PipaLёt",
+				"rowtick": "RowTick",
+				"contrast": "Contraste"
+			}
+		}
+	}
+}

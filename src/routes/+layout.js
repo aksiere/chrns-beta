@@ -1,7 +1,12 @@
 import { createBrowserClient, createServerClient, isBrowser } from '@supabase/ssr'
 import { PUBLIC_SUPABASE_ANON_KEY, PUBLIC_SUPABASE_URL } from '$env/static/public'
 
-export const load = async ({ data, depends, fetch }) => {
+import { generatePreferencesObject } from '$lib/utils'
+import { preferences } from '$lib/stores'
+import { getLocales } from '$lib/locales/index.js'
+import { getLogger } from '$lib/utils/logger.js'
+
+export const load = async ({ url, data, depends, fetch }) => {
 	depends('supabase:auth')
 
 	const supabase = isBrowser()
@@ -29,5 +34,8 @@ export const load = async ({ data, depends, fetch }) => {
 		data: { user },
 	} = await supabase.auth.getUser()
 
-	return { session, supabase, user }
+	const p = generatePreferencesObject(user)
+	preferences.set(p)
+
+	return { session, supabase, user, m: await getLocales(p.language) }
 }

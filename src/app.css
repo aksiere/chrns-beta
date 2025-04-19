@@ -1,1 +1,88 @@
 @import 'tailwindcss';
+
+/* @custom-variant nox (&:where([data-theme="nox"], [data-theme="nox"] *));
+@custom-variant tenebrae (&:where([data-theme="tenebrae"], [data-theme="tenebrae"] *)); */
+
+@theme {
+	--color-brand-chronos: #6374ce;
+	--color-brand-pipalet: #96f605;
+	--color-brand-rowtick: #ff5e46;
+
+	--color-muted: #777777;
+	--color-brand: var(--color-brand-chronos);
+
+	--rounded: 6px;
+}
+
+[data-theme='lux'] {
+	--color-scheme: light;
+
+	--color-0: #FFFFFF;
+	--color-1: #F0F0F0;
+	--color-2: #E0E0E0;
+
+	--color-9: #000000;
+}
+
+
+/* data-theme='nox' */
+@theme {
+	--color-scheme: dark;
+	
+	--color-0: #121214;
+	--color-1: #202024;
+	--color-2: #323237;
+	
+	--color-9: #FFFFFF;
+}
+
+[data-theme='tenebrae'] {
+	--color-scheme: dark;
+
+	--color-0: #000000;
+	--color-1: #161616;
+	--color-2: #2A2A2A;
+
+	--color-9: #FFFFFF;
+}
+
+[data-accent='chronos'] {
+	--color-brand: var(--color-brand-chronos);
+}
+
+[data-accent='pipalet'] {
+	--color-brand: var(--color-brand-pipalet);
+}
+
+[data-accent='rowtick'] {
+	--color-brand: var(--color-brand-rowtick);
+}
+
+[data-accent='contrast'] {
+	--color-brand: var(--color-9);
+}
+
+:root {
+	font: 400 15px/1.6em 'Inter', system-ui;
+	font-variation-settings: 'liga' 1, 'calt' 1, 'dlig' 1, 'tnum' 1, 'zero' 1, 'ss02' 1, 'ss07' 1, 'ss08' 1;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+
+	color-scheme: var(--color-scheme);
+}
+
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+body {
+	background: var(--color-0);
+	color: var(--color-9);
+}
+
+::selection {
+	background: var(--color-9);
+	color: var(--color-0);
+}

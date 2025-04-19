@@ -1,0 +1,12 @@
+{
+	"title": "Исследовательский центр Чронос",
+	"time_format": "ru-RU",
+
+	"profile": {
+		"title": "Профиль"
+	},
+
+	"preferences": {
+		"title": "Настройки"
+	}
+}

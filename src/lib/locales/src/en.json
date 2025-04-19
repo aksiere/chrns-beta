@@ -1,0 +1,51 @@
+{
+	"title": "Chronos Research Facility",
+	"time_format": "en-CA",
+
+	"profile": {
+		"title": "Profile"
+	},
+
+	"preferences": {
+		"title": "Preferences",
+
+		"settings": {
+			"username": {
+				"title": "Username"
+			},
+
+			"bio": {
+				"title": "Bio"
+			},
+
+			"language": {
+				"title": "Language"
+			},
+
+			"translate_team_names_to_russian": {
+				"title": "Translate team names to Russian"
+			},
+
+			"is_logging_enabled": {
+				"title": "Debug"
+			},
+
+			"should_print_logs": {
+				"title": "Print logs"
+			},
+
+			"theme": {
+				"title": "Theme"
+			},
+
+			"accent": {
+				"title": "Accent",
+
+				"chronos": "Chronos",
+				"pipalet": "PipaLёt",
+				"rowtick": "RowTick",
+				"contrast": "Contrast"
+			}
+		}
+	}
+}

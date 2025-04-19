@@ -36,6 +36,7 @@ const supabase = async ({ event, resolve }) => {
 	}
 
 	return resolve(event, {
+		transformPageChunk: ({ html }) => html.replace('%sveltekit.theme%', event.locals.user?.user_metadata?.custom?.theme || 'nox').replace('%sveltekit.accent%', event.locals.user?.user_metadata?.custom?.accent || 'chronos'),
 		filterSerializedResponseHeaders: (name) => {
 			return name === 'content-range' || name === 'x-supabase-api-version'
 		}

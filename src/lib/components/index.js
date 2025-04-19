@@ -1,0 +1,5 @@
+export { default as Loader } from './src/Loader.svelte'
+export { default as Button } from './src/Button.svelte'
+export { default as Select } from './src/Select.svelte'
+// export { default as Input } from './src/Input.svelte'
+// export { default as Switch } from './src/Switch.svelte'
