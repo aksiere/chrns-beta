@@ -40,10 +40,21 @@
 		}
 	})
 
+	const themes = {
+		lux: '#ffffff',
+		nox: '#121214',
+		tenebrae: '#000000'
+	}
+
 	// hot change for some settings
 	$effect(async () => {
 		if (curPreferences.theme) {
 			document.documentElement.setAttribute('data-theme', curPreferences.theme)
+			// change meta tag theme-color
+			const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+			if (metaThemeColor) {
+				metaThemeColor.setAttribute('content', themes[curPreferences.theme])
+			}
 		}
 
 		if (curPreferences.accent) {
