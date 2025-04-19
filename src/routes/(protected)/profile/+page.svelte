@@ -42,6 +42,7 @@
 
 	const themes = {
 		lux: '#ffffff',
+		dune: '#FFFCF3',
 		nox: '#121214',
 		tenebrae: '#000000'
 	}

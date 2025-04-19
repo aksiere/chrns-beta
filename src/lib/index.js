@@ -19,6 +19,7 @@ export const getPreferences = (user) => {
 			default: 'nox',
 			values: [
 				{ value: 'lux', 		label: 'Lux' },
+				{ value: 'dune', 		label: 'Dune' },
 				{ value: 'nox', 		label: 'Nox' },
 				{ value: 'tenebrae', 	label: 'Tenebrae' },
 			]
