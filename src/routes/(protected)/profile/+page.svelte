@@ -5,7 +5,8 @@
     import { getPreferences } from '$lib'
     import { Button, Select } from '$lib/components'
     import { getLocales } from '$lib/locales'
-	import { busy, preferences } from '$lib/stores'
+    import { themes, brands } from '$lib/themes'
+    import { busy, preferences } from '$lib/stores'
     import { generatePreferencesObject, isEqual } from '$lib/utils'
 	import { getLogger } from '$lib/utils/logger'
 
@@ -40,26 +41,27 @@
 		}
 	})
 
-	const themes = {
-		lux: '#ffffff',
-		dune: '#FFFCF3',
-		nox: '#121214',
-		tenebrae: '#000000'
-	}
-
-	// hot change for some settings
+	// hot-change
 	$effect(async () => {
 		if (curPreferences.theme) {
+			const theme = themes[curPreferences.theme]
 			document.documentElement.setAttribute('data-theme', curPreferences.theme)
-			// change meta tag theme-color
-			const metaThemeColor = document.querySelector('meta[name="theme-color"]')
-			if (metaThemeColor) {
-				metaThemeColor.setAttribute('content', themes[curPreferences.theme])
-			}
+			
+			Object.entries(theme.colors).forEach(([key, value]) => {
+				document.documentElement.style.setProperty(`--theme-color-${key}`, value)
+			})
+			
+			document.querySelector('meta[name="theme-color"]').setAttribute('content', theme.background)
 		}
 
 		if (curPreferences.accent) {
 			document.documentElement.setAttribute('data-accent', curPreferences.accent)
+			
+			Object.entries(brands).forEach(([key, value]) => {
+				document.documentElement.style.setProperty(`--theme-color-brand-${key}`, value)
+			})
+
+			document.documentElement.style.setProperty('--color-brand', `var(--theme-color-brand-${curPreferences.accent})`)
 		}
 
 		if (curPreferences.language) {

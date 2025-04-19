@@ -1,74 +1,16 @@
 @import 'tailwindcss';
 
-/* @custom-variant nox (&:where([data-theme="nox"], [data-theme="nox"] *));
-@custom-variant tenebrae (&:where([data-theme="tenebrae"], [data-theme="tenebrae"] *)); */
-
 @theme {
-	--color-brand-chronos: #6374ce;
-	--color-brand-pipalet: #96f605;
-	--color-brand-rowtick: #ff5e46;
+	--rounded: 6px;
 
 	--color-muted: #777777;
+	--color-scheme: light dark;
 	--color-brand: var(--color-brand-chronos);
 
-	--rounded: 6px;
-}
-
-[data-theme='lux'] {
-	--color-scheme: light;
-
-	--color-0: #FFFFFF;
-	--color-1: #F0F0F0;
-	--color-2: #E0E0E0;
-
-	--color-9: #000000;
-}
-
-[data-theme='dune'] {
-	--color-scheme: light;
-
-	--color-0: #FFFCF3; /* Очень светлый песочный, почти белый */
-	--color-1: #F8F4E9; /* Лёгкий тёплый бежевый */
-	--color-2: #F0EBDA; /* Светлый песочно-бежевый */
-
-	--color-9: #251E19; /* Тёмно-коричневый для текста */
-}
-
-/* data-theme='nox' */
-@theme {
-	--color-scheme: dark;
-	
-	--color-0: #121214;
-	--color-1: #202024;
-	--color-2: #323237;
-	
-	--color-9: #FFFFFF;
-}
-
-[data-theme='tenebrae'] {
-	--color-scheme: dark;
-
-	--color-0: #000000;
-	--color-1: #161616;
-	--color-2: #2A2A2A;
-
-	--color-9: #FFFFFF;
-}
-
-[data-accent='chronos'] {
-	--color-brand: var(--color-brand-chronos);
-}
-
-[data-accent='pipalet'] {
-	--color-brand: var(--color-brand-pipalet);
-}
-
-[data-accent='rowtick'] {
-	--color-brand: var(--color-brand-rowtick);
-}
-
-[data-accent='contrast'] {
-	--color-brand: var(--color-9);
+	--color-0: var(--theme-color-0);
+	--color-1: var(--theme-color-1);
+	--color-2: var(--theme-color-2);
+	--color-9: var(--theme-color-9);
 }
 
 :root {

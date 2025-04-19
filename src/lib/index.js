@@ -1,5 +1,7 @@
 // place files you want to import through the `$lib` alias in this folder.
 
+import { themes, brands } from './themes'
+
 export const getPreferences = (user) => {
 	return [
 		{
@@ -17,23 +19,21 @@ export const getPreferences = (user) => {
 			id: 'theme',
 			type: 'select',
 			default: 'nox',
-			values: [
-				{ value: 'lux', 		label: 'Lux' },
-				{ value: 'dune', 		label: 'Dune' },
-				{ value: 'nox', 		label: 'Nox' },
-				{ value: 'tenebrae', 	label: 'Tenebrae' },
-			]
+			values: Object.values(themes).map((theme) => ({
+				value: theme.id,
+				label: theme.label,
+				background: theme.background,
+				colors: theme.colors,
+			})),
 		},
 		{
 			id: 'accent',
 			type: 'select',
 			default: 'chronos',
-			values: [
-				{ value: 'chronos', 	color: 'var(--color-brand-chronos)' },
-				{ value: 'pipalet', 	color: 'var(--color-brand-pipalet)' },
-				{ value: 'rowtick', 	color: 'var(--color-brand-rowtick)' },
-				{ value: 'contrast', 	color: 'var(--color-9)' }
-			]
+			values: Object.entries(brands).map(([k, v]) => ({
+				value: k,
+				color: v,
+			})),
 		},
 		{
 			id: 'language',
