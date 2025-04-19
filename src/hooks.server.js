@@ -35,8 +35,19 @@ const supabase = async ({ event, resolve }) => {
 		return { session, user }
 	}
 
+	const themes = {
+		lux: '#ffffff',
+		nox: '#121214',
+		tenebrae: '#000000'
+	}
+
 	return resolve(event, {
-		transformPageChunk: ({ html }) => html.replace('%sveltekit.theme%', event.locals.user?.user_metadata?.custom?.theme || 'nox').replace('%sveltekit.accent%', event.locals.user?.user_metadata?.custom?.accent || 'chronos'),
+		transformPageChunk: ({ html }) => {
+			return html
+				.replace('%sveltekit.theme%', event.locals.user?.user_metadata?.custom?.theme || 'nox')
+				.replace('%sveltekit.accent%', event.locals.user?.user_metadata?.custom?.accent || 'chronos')
+				.replace('%sveltekit.theme.color%', themes[event.locals.user?.user_metadata?.custom?.theme] || themes.nox)
+		},
 		filterSerializedResponseHeaders: (name) => {
 			return name === 'content-range' || name === 'x-supabase-api-version'
 		}
