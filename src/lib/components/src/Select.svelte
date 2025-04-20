@@ -189,8 +189,8 @@
 
 <svelte:window {onkeydown} {onscroll} />
 
-<div bind:this={wrapper} {...rest} class='relative w-max select-none!' use:clickOutside {onoutclick} onclick={toggle}>
-	<div class='w-max bg-0 border-[1px] border-transparent px-[2px] flex flex-col gap-[2px] h-0 invisible'>
+<div bind:this={wrapper} class:relative={true} class:w-max={true} class:select-none={true} {...rest} use:clickOutside {onoutclick} onclick={toggle}>
+	<div class='w-max bg-0 border-nonepx-[2px] flex flex-col gap-[2px] h-0 invisible'>
 		{#each options as option, i (i)}
 			<div class='flex gap-[.5rem] px-[.625rem] py-[.375rem] hover:bg-1 cursor-pointer'>
 				{#if option.color}

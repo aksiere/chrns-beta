@@ -2,6 +2,14 @@
 	"title": "Chronos Research Facility",
 	"time_format": "en-CA",
 
+	"home": {
+		"title": "Home"
+	},
+	
+	"vote": {
+		"title": "Vote"
+	},
+
 	"profile": {
 		"title": "Profile"
 	},

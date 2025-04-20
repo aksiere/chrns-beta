@@ -3,7 +3,7 @@
     import { page } from '$app/state'
 	
     import { getPreferences } from '$lib'
-    import { Button, Select } from '$lib/components'
+    import { Button, Input, Select, Switch } from '$lib/components'
     import { getLocales } from '$lib/locales'
     import { themes, brands } from '$lib/themes'
     import { busy, preferences } from '$lib/stores'
@@ -73,27 +73,43 @@
 <!-- <pre><code>{JSON.stringify(curPreferences, null, 2)}</code></pre> -->
 <!-- <pre><code>{JSON.stringify(oldPreferences, null, 2)}</code></pre> -->
 
-<h1>{m('profile:title')}</h1>
+<div class='flex flex-col gap-[1rem]'>
+	{#each getPreferences(user, m) as { id, type, default: d, values }, i (i)}
+		{#if type === 'input'}
+			<div class='flex flex-col gap-[.125rem]'>
+				<p>{m(`preferences:settings:${id}:title`)}</p>
+				<Input bind:value={curPreferences[id]} placeholder={d} autocomplete='off' />
+			</div>
+		{/if}
 
-{#each getPreferences(user, m) as { id, type, default: d, values }, i (i)}
-	<p>{m(`preferences:settings:${id}:title`)}</p>
+		{#if type === 'textarea'}
+			<div class='flex flex-col gap-[.125rem]'>
+				<p>{m(`preferences:settings:${id}:title`)}</p>
+				<Input type='area' rows={3} bind:value={curPreferences[id]} placeholder={d} autocomplete='off' />
+			</div>
+		{/if}
 
-	{#if type === 'input'}
-		<input bind:value={curPreferences[id]} placeholder={d} autocomplete='off' />
-	{/if}
+		{#if type === 'select'}
+			<div class='flex gap-[1rem] items-center'>
+				<p>{m(`preferences:settings:${id}:title`)}</p>
+				<div class='ml-auto'>
+					<Select class='w-[200px]!' options={values.map(i => ({ ...i, label: i.label ? i.label : m(`preferences:settings:${id}:${i.value}`) }))} bind:selected={curPreferences[id]} close_on_select enable_transitions />
+				</div>
+			</div>
+		{/if}
 
-	{#if type === 'textarea'}
-		<textarea rows={3} bind:value={curPreferences[id]} placeholder={d} autocomplete='off'></textarea>
-	{/if}
+		{#if type === 'switch'}
+			<div class='flex gap-[1rem] items-center'>
+				<p>{m(`preferences:settings:${id}:title`)}</p>
+				<div class='ml-auto'>
+					<Switch bind:checked={curPreferences[id]} />
+				</div>
+			</div>
+		{/if}
+	{/each}
+</div>
 
-	{#if type === 'select'}
-		<Select options={values.map(i => ({ ...i, label: i.label ? i.label : m(`preferences:settings:${id}:${i.value}`) }))} bind:selected={curPreferences[id]} close_on_select enable_transitions />
-	{/if}
 
-	{#if type === 'switch'}
-		<input type='checkbox' bind:checked={curPreferences[id]} />
-	{/if}
-{/each}
 
 <Button disabled={$busy || isEqual(curPreferences, oldPreferences)} onclickloading={() => l.save({ old: $state.snapshot(oldPreferences), cur: $state.snapshot(curPreferences) })}>save</Button>
 <Button disabled={$busy || isEqual(curPreferences, defPreferences)} onclickloading={() => l.reset()}>reset</Button>

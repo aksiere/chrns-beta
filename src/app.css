@@ -13,8 +13,22 @@
 	--color-9: var(--theme-color-9);
 }
 
+@font-face {
+	font-family: 'Geist';
+	src:
+		local('test1'), local('test2'),
+		url('/assets/fonts/Geist.ttf');
+}
+
+@font-face {
+	font-family: 'GeistMono';
+	src:
+		local('test1'), local('test2'),
+		url('/assets/fonts/GeistMono.ttf');
+}
+
 :root {
-	font: 400 15px/1.6em 'Inter', system-ui;
+	font: 400 15px/1.6em 'GeistMono', 'Inter', system-ui;
 	font-variation-settings: 'liga' 1, 'calt' 1, 'dlig' 1, 'tnum' 1, 'zero' 1, 'ss02' 1, 'ss07' 1, 'ss08' 1;
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;

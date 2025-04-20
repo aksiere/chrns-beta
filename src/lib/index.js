@@ -22,8 +22,6 @@ export const getPreferences = (user) => {
 			values: Object.values(themes).map((theme) => ({
 				value: theme.id,
 				label: theme.label,
-				background: theme.background,
-				colors: theme.colors,
 			})),
 		},
 		{
@@ -44,6 +42,11 @@ export const getPreferences = (user) => {
 				{ value: 'en', label: 'English' },
 				{ value: 'ru', label: 'Русский' }
 			]
+		},
+		{
+			id: 'sync_between_clients',
+			type: 'switch',
+			default: true,
 		},
 		{
 			id: 'translate_team_names_to_russian',
