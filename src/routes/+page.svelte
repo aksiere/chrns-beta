@@ -15,20 +15,20 @@
 
 <div class='grid grid-cols-3 gap-[1rem]'>
 	<div class='group col-span-3 p-[1rem] rounded-[var(--rounded)] relative overflow-hidden transition-all cursor-pointer' onclick={() => goto('/vote')}>
-		<div class='absolute top-[50%] left-[0%] translate-[-50%] size-64 rounded-full bg-brand/10 blur-[4rem] animate-pulse -z-20'></div>
-		<div class='absolute top-[50%] left-[50%] translate-[-50%] size-256 rounded-full bg-brand/0 group-hover:bg-brand/10 blur-[4rem] animate-pulse -z-20' style='transition: all .5s ease-in-out !important;'></div>
-		<div class='absolute top-[50%] left-[100%] translate-[-50%] size-64 rounded-full bg-brand/10 blur-[4rem] animate-pulse -z-20'></div>
+		<div class='absolute top-[50%] left-[0%] translate-[-50%] size-64 rounded-full bg-9/10 group-hover:bg-brand/30 blur-[4rem] animate-pulse -z-20' style='transition: all .5s ease-in-out !important;'></div>
+		<!-- <div class='absolute top-[50%] left-[50%] translate-[-50%] size-256 rounded-full bg-0 blur-[4rem] animate-pulse -z-20' style='transition: all .5s ease-in-out !important;'></div> -->
+		<div class='absolute top-[50%] left-[100%] translate-[-50%] size-64 rounded-full bg-9/10 group-hover:bg-brand/30 blur-[4rem] animate-pulse -z-20' style='transition: all .5s ease-in-out !important;'></div>
 		
 		<div class='light1 rotate-180'>
-			<div style='left: 50%' class='ray bg-9/25 group-hover:bg-9'></div>
+			<div style='left: 50%' class='ray bg-9/25 group-hover:bg-brand'></div>
 		</div>
 		
 		<div class='light2 rotate-180'> 
-			<div style='left: 50%' class='ray bg-9/25 group-hover:bg-9'></div>
+			<div style='left: 50%' class='ray bg-9/25 group-hover:bg-brand'></div>
 		</div>
 
 		<div class='light3 rotate-180'> 
-			<div style='left: 50%' class='ray bg-9/25 group-hover:bg-9'></div>
+			<div style='left: 50%' class='ray bg-9/25 group-hover:bg-brand'></div>
 		</div>
 
 		<div class='flex flex-col justify-center items-center min-h-[100px] z-100!'>
