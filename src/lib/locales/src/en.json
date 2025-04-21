@@ -5,6 +5,14 @@
 	"home": {
 		"title": "Home"
 	},
+
+	"pickem": {
+		"title": "Pickem"
+	},
+
+	"2xdolbaeb": {
+		"title": "2xdolbaeb"
+	},
 	
 	"vote": {
 		"title": "Vote"

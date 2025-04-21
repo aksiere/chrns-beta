@@ -28,7 +28,7 @@
 }
 
 :root {
-	font: 400 15px/1.6em 'GeistMono', 'Inter', system-ui;
+	font: 400 15px/1.6em 'Geist', 'Inter', system-ui;
 	font-variation-settings: 'liga' 1, 'calt' 1, 'dlig' 1, 'tnum' 1, 'zero' 1, 'ss02' 1, 'ss07' 1, 'ss08' 1;
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;

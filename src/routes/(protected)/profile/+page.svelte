@@ -5,41 +5,35 @@
     import { getPreferences } from '$lib'
     import { Button, Input, Select, Switch } from '$lib/components'
     import { getLocales } from '$lib/locales'
-    import { themes, brands } from '$lib/themes'
+    import { themes, brands } from '$lib'
     import { busy, preferences } from '$lib/stores'
     import { generatePreferencesObject, isEqual } from '$lib/utils'
-	import { getLogger } from '$lib/utils/logger'
 
 	let { data } = $props()
 	let { supabase, user, m } = $derived(data)
-	let l = getLogger(page.url, $preferences)
 
 	let curPreferences = $state($preferences)
 	let oldPreferences = $state.raw($preferences)
 	let defPreferences = $state.raw(generatePreferencesObject(user, true))
 
-	$effect(() => {
-		if (l) {
-			l.save = async ({ old, cur }) => {
-				try {
-					const { data, error } = await supabase.auth.updateUser({ data: { custom: cur } })
+	async function save() {
+		try {
+			const { data, error } = await supabase.auth.updateUser({ data: { custom: curPreferences } })
 
-					if (error) {
-						curPreferences = old
-					} else {
-						await invalidate('supabase:auth')
-						oldPreferences = $state.snapshot(cur)
-					}
-				} catch (e) {
-					console.error(e)
-				}
+			if (error) {
+				curPreferences = oldPreferences
+			} else {
+				await invalidate('supabase:auth')
+				oldPreferences = $state.snapshot(curPreferences)
 			}
-
-			l.reset = async () => {
-				curPreferences = $state.snapshot(defPreferences)
-			}
+		} catch (e) {
+			console.error(e)
 		}
-	})
+	}
+
+	function reset() {
+		curPreferences = $state.snapshot(defPreferences)
+	}
 
 	// hot-change
 	$effect(async () => {
@@ -74,42 +68,49 @@
 <!-- <pre><code>{JSON.stringify(oldPreferences, null, 2)}</code></pre> -->
 
 <div class='flex flex-col gap-[1rem]'>
-	{#each getPreferences(user, m) as { id, type, default: d, values }, i (i)}
-		{#if type === 'input'}
-			<div class='flex flex-col gap-[.125rem]'>
-				<p>{m(`preferences:settings:${id}:title`)}</p>
-				<Input bind:value={curPreferences[id]} placeholder={d} autocomplete='off' />
-			</div>
-		{/if}
+	<div>
+		<p class='text-2xl'>{m('profile:title')}</p>
+		<p class='text-sm text-muted'>{m('profile:desc')}</p>
+	</div>
 
-		{#if type === 'textarea'}
-			<div class='flex flex-col gap-[.125rem]'>
-				<p>{m(`preferences:settings:${id}:title`)}</p>
-				<Input type='area' rows={3} bind:value={curPreferences[id]} placeholder={d} autocomplete='off' />
-			</div>
-		{/if}
+	<div class='flex flex-col gap-[1rem]'>
+		{#each getPreferences(user, m) as { id, type, default: d, values, disabled }, i (i)}
+			<div class:pointer-events-none={disabled} class:opacity-25={disabled}>
+				{#if type === 'input'}
+					<div class='flex flex-col gap-[.125rem]'>
+						<p>{m(`preferences:settings:${id}:title`)}</p>
+						<Input bind:value={curPreferences[id]} placeholder={d} autocomplete='off' />
+					</div>
+				{/if}
 
-		{#if type === 'select'}
-			<div class='flex gap-[1rem] items-center'>
-				<p>{m(`preferences:settings:${id}:title`)}</p>
-				<div class='ml-auto'>
-					<Select class='w-[200px]!' options={values.map(i => ({ ...i, label: i.label ? i.label : m(`preferences:settings:${id}:${i.value}`) }))} bind:selected={curPreferences[id]} close_on_select enable_transitions />
-				</div>
-			</div>
-		{/if}
+				{#if type === 'textarea'}
+					<div class='flex flex-col gap-[.125rem]'>
+						<p>{m(`preferences:settings:${id}:title`)}</p>
+						<Input type='area' rows={3} bind:value={curPreferences[id]} placeholder={d} autocomplete='off' />
+					</div>
+				{/if}
 
-		{#if type === 'switch'}
-			<div class='flex gap-[1rem] items-center'>
-				<p>{m(`preferences:settings:${id}:title`)}</p>
-				<div class='ml-auto'>
-					<Switch bind:checked={curPreferences[id]} />
-				</div>
+				{#if type === 'select'}
+					<div class='flex gap-[1rem] items-center'>
+						<p>{m(`preferences:settings:${id}:title`)}</p>
+						<div class='ml-auto'>
+							<Select class='w-[200px]!' options={values.map(i => ({ ...i, label: i.label ? i.label : m(`preferences:settings:${id}:${i.value}`) }))} bind:selected={curPreferences[id]} close_on_select enable_transitions />
+						</div>
+					</div>
+				{/if}
+
+				{#if type === 'switch'}
+					<div class='flex gap-[1rem] items-center'>
+						<p>{m(`preferences:settings:${id}:title`)}</p>
+						<div class='ml-auto'>
+							<Switch bind:checked={curPreferences[id]} />
+						</div>
+					</div>
+				{/if}
 			</div>
-		{/if}
-	{/each}
+		{/each}
+	</div>
 </div>
 
-
-
-<Button disabled={$busy || isEqual(curPreferences, oldPreferences)} onclickloading={() => l.save({ old: $state.snapshot(oldPreferences), cur: $state.snapshot(curPreferences) })}>save</Button>
-<Button disabled={$busy || isEqual(curPreferences, defPreferences)} onclickloading={() => l.reset()}>reset</Button>
+<Button disabled={$busy || isEqual(curPreferences, oldPreferences)} onclickloading={save}>save</Button>
+<Button disabled={$busy || isEqual(curPreferences, defPreferences)} onclickloading={reset}>reset</Button>

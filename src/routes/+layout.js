@@ -3,8 +3,7 @@ import { PUBLIC_SUPABASE_ANON_KEY, PUBLIC_SUPABASE_URL } from '$env/static/publi
 
 import { generatePreferencesObject } from '$lib/utils'
 import { preferences } from '$lib/stores'
-import { getLocales } from '$lib/locales/index.js'
-import { getLogger } from '$lib/utils/logger.js'
+import { getLocales } from '$lib/locales'
 
 export const load = async ({ url, data, depends, fetch }) => {
 	depends('supabase:auth')

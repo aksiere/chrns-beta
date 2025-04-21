@@ -4,7 +4,7 @@
 
 <svg
 	class:animate-spin={spin}
-	class:text-muted={true}
+	class:text-2={true}
 	data-testid='geist-icon'
 	height={16}
 	width={16}
